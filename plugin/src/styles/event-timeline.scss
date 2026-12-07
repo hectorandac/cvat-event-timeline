@@ -1,0 +1,449 @@
+// Copyright (C) 2026 Hector Andres Acosta Pozo
+//
+// SPDX-License-Identifier: MIT
+
+// Matches CVAT's antd (v4) light theme.
+$cet-border: #e8e8e8;
+$cet-text: rgba(0, 0, 0, 0.85);
+$cet-muted: rgba(0, 0, 0, 0.45);
+$cet-bg: #fff;
+$cet-bg-alt: #fafafa;
+$cet-primary: #1890ff;
+$cet-playhead: #f5222d;
+$cet-ruler: 28px;
+$cet-row: 30px;
+
+// ---------------------------------------------------------------- page dock
+.cvat-annotation-page.cet-host {
+    display: flex;
+    flex-direction: column;
+
+    > .cvat-annotation-layout-content {
+        flex: 1 1 0;
+        min-height: 0;
+        height: auto;
+    }
+
+    > .cet-dock {
+        flex: 0 0 var(--cet-height, 200px);
+        min-height: 0;
+    }
+}
+
+// ---------------------------------------------------------------- slider ticks
+.cet-slider-ticks {
+    position: absolute;
+    inset: 0 6px;
+    pointer-events: none;
+}
+
+.cet-slider-tick {
+    position: absolute;
+    top: 2px;
+    width: 2px;
+    height: 8px;
+    margin-left: -1px;
+    border-radius: 1px;
+    opacity: 0.9;
+}
+
+// ---------------------------------------------------------------- panel
+.cet-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: $cet-bg;
+    border-top: 1px solid $cet-border;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.06);
+    color: $cet-text;
+    font-size: 12px;
+    user-select: none;
+    outline: none;
+
+    &:focus-visible {
+        box-shadow: inset 0 0 0 2px rgba(24, 144, 255, 0.35);
+    }
+
+    &.cet-busy {
+        cursor: progress;
+    }
+
+    button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+}
+
+.cet-panel-collapsed {
+    height: 36px;
+    justify-content: center;
+}
+
+.cet-resize {
+    position: absolute;
+    top: -4px;
+    left: 0;
+    right: 0;
+    height: 8px;
+    cursor: ns-resize;
+    z-index: 3;
+}
+
+.cet-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 36px;
+    padding: 0 12px;
+    border-bottom: 1px solid $cet-border;
+    background: $cet-bg-alt;
+    flex: 0 0 auto;
+}
+
+.cet-collapse {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 6px;
+    font-weight: 600;
+
+    &:hover {
+        background: rgba(0, 0, 0, 0.04);
+    }
+
+    .cet-muted {
+        font-weight: 400;
+    }
+}
+
+.cet-chevron {
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg) translate(-1px, -1px);
+
+    &.cet-chevron-up {
+        transform: rotate(-135deg) translate(-1px, -1px);
+    }
+}
+
+.cet-readout {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.cet-frame {
+    font-weight: 600;
+}
+
+.cet-muted {
+    color: $cet-muted;
+}
+
+.cet-pill {
+    padding: 0 8px;
+    border-radius: 10px;
+    background: rgba(24, 144, 255, 0.1);
+    color: $cet-primary;
+    font-weight: 600;
+}
+
+.cet-tools {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+
+    > button {
+        min-width: 26px;
+        height: 24px;
+        padding: 0 6px;
+        border-color: #d9d9d9;
+        background: $cet-bg;
+
+        &:hover {
+            color: $cet-primary;
+            border-color: $cet-primary;
+        }
+    }
+}
+
+.cet-zoom {
+    min-width: 40px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    color: $cet-muted;
+}
+
+.cet-fps {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: 8px;
+    color: $cet-muted;
+
+    input {
+        width: 48px;
+        height: 24px;
+        padding: 0 4px;
+        border: 1px solid #d9d9d9;
+        border-radius: 4px;
+        font: inherit;
+        color: $cet-text;
+        user-select: text;
+    }
+}
+
+.cet-help {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin-left: 4px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.06);
+    color: $cet-muted;
+    font-weight: 600;
+    cursor: help;
+}
+
+// ---------------------------------------------------------------- body
+.cet-body {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.cet-labels {
+    flex: 0 0 auto;
+    border-right: 1px solid $cet-border;
+    background: $cet-bg-alt;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+}
+
+.cet-ruler-spacer {
+    height: $cet-ruler;
+    border-bottom: 1px solid $cet-border;
+}
+
+.cet-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: $cet-row;
+    padding: 0 8px 0 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.cet-swatch {
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+.cet-name {
+    flex: 1 1 auto;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.cet-count {
+    min-width: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: rgba(0, 0, 0, 0.06);
+    color: $cet-muted;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.cet-pin {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border-color: #d9d9d9 !important;
+    background: $cet-bg !important;
+    color: $cet-muted !important;
+    font-size: 11px !important;
+    font-variant-numeric: tabular-nums;
+
+    &:hover {
+        border-color: $cet-primary !important;
+        color: $cet-primary !important;
+    }
+}
+
+.cet-scroll {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.cet-inner {
+    position: relative;
+    min-height: 100%;
+}
+
+// ---------------------------------------------------------------- ruler
+.cet-ruler {
+    position: sticky;
+    top: 0;
+    height: $cet-ruler;
+    border-bottom: 1px solid $cet-border;
+    background: $cet-bg;
+    cursor: col-resize;
+    z-index: 1;
+}
+
+.cet-tick {
+    position: absolute;
+    bottom: 0;
+    width: 1px;
+    height: 5px;
+    background: #d9d9d9;
+
+    &.cet-tick-major {
+        height: 10px;
+        background: #bfbfbf;
+    }
+}
+
+.cet-tick-label {
+    position: absolute;
+    bottom: 11px;
+    left: 3px;
+    white-space: nowrap;
+    color: $cet-muted;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+
+    em {
+        margin-left: 4px;
+        font-style: normal;
+        opacity: 0.7;
+    }
+}
+
+// ---------------------------------------------------------------- rows + markers
+.cet-row {
+    position: relative;
+    height: $cet-row;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: crosshair;
+
+    &:nth-child(even) {
+        background: #fcfcfc;
+    }
+}
+
+.cet-marker {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 14px;
+    margin-left: -7px;
+    cursor: grab;
+    z-index: 2;
+    touch-action: none;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 3px;
+        bottom: 3px;
+        left: 6px;
+        width: 2px;
+        border-radius: 1px;
+        background: var(--cet-color);
+    }
+
+    &:hover .cet-marker-head {
+        transform: rotate(45deg) scale(1.15);
+    }
+
+    &.cet-dragging {
+        cursor: grabbing;
+        z-index: 4;
+    }
+
+    &.cet-selected .cet-marker-head {
+        box-shadow: 0 0 0 2px #fff, 0 0 0 4px $cet-primary;
+    }
+}
+
+.cet-marker-head {
+    position: absolute;
+    top: 50%;
+    left: 2px;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+    border-radius: 2px;
+    background: var(--cet-color);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    transform: rotate(45deg);
+    transition: transform 0.08s ease;
+}
+
+.cet-marker-badge {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    padding: 0 5px;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    font-size: 11px;
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.cet-hover,
+.cet-playhead {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.cet-hover {
+    width: 1px;
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.cet-playhead {
+    width: 2px;
+    margin-left: -1px;
+    background: $cet-playhead;
+    z-index: 3;
+}
+
+.cet-playhead-head {
+    position: absolute;
+    top: 0;
+    left: -5px;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid $cet-playhead;
+}

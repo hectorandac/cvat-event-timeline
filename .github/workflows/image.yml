@@ -1,0 +1,71 @@
+name: image
+
+# Builds CVAT's UI with the plugin and publishes it to GHCR:
+#   ghcr.io/<owner>/cvat-ui-event-timeline:<cvat>-<plugin>   (release tags)
+#   ghcr.io/<owner>/cvat-ui-event-timeline:<cvat>-edge       (main)
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Versions
+        id: v
+        run: |
+          echo "cvat=$(cat CVAT_VERSION)" >> "$GITHUB_OUTPUT"
+          echo "plugin=$(cat VERSION)" >> "$GITHUB_OUTPUT"
+          echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/cvat-ui-event-timeline" >> "$GITHUB_OUTPUT"
+
+      - name: Tag must match VERSION
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: test "${GITHUB_REF_NAME#v}" = "${{ steps.v.outputs.plugin }}"
+
+      - name: CVAT source
+        run: |
+          git clone --quiet --depth 1 --branch "${{ steps.v.outputs.cvat }}" https://github.com/cvat-ai/cvat.git cvat
+          cp -r plugin cvat/cvat-ui/plugins/event-timeline
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        if: github.event_name != 'pull_request'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tags
+        id: tags
+        run: |
+          base="${{ steps.v.outputs.image }}:${{ steps.v.outputs.cvat }}"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "list=${base}-${{ steps.v.outputs.plugin }},${base}" >> "$GITHUB_OUTPUT"
+          else
+            echo "list=${base}-edge" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: cvat
+          file: cvat/Dockerfile.ui
+          build-args: CLIENT_PLUGINS=plugins/event-timeline
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.tags.outputs.list }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.description=CVAT ${{ steps.v.outputs.cvat }} UI with the Event Timeline plugin
+            org.opencontainers.image.licenses=MIT
+            org.opencontainers.image.version=${{ steps.v.outputs.cvat }}-${{ steps.v.outputs.plugin }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
