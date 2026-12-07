@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 (2026-12-07)
+
+- Image tasks whose labels are all tags (frame classification) open directly in CVAT's Tag annotation
+  workspace with "Automatically go to the next frame" on, so 1-9 tag a picture and move on.
+
 ## 0.1.1 (2026-12-07)
 
 - The timeline only appears on video tasks; image-set tasks keep CVAT's normal view.

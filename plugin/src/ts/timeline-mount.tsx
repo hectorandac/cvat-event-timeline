@@ -13,6 +13,7 @@ import { useSelector } from 'react-redux';
 import TimelinePanel from './timeline-panel';
 import { readTags, tagLabels, TimelineTag } from './tags';
 import { usePersistentState } from './storage';
+import { useTagModeForClassification } from './tag-mode';
 
 const PAGE_SELECTOR = '.cvat-annotation-page';
 const HOST_CLASS = 'cet-host';
@@ -46,6 +47,7 @@ export default function TimelineMount(): JSX.Element | null {
     const history = useSelector((state: any) => state.annotation.annotations.history);
     const states = useSelector((state: any) => state.annotation.annotations.states);
 
+    useTagModeForClassification();
     const labels = useMemo(() => tagLabels(job), [job]);
     const [tags, setTags] = useState<TimelineTag[]>([]);
     const [open, setOpen] = usePersistentState<boolean>('open', true);
