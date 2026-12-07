@@ -62,7 +62,9 @@ export default function TimelineMount(): JSX.Element | null {
         return () => { cancelled = true; };
     }, [job, history, states, labels]);
 
-    const enabled = !!job && labels.length > 0;
+    // Video tasks only: in image sets frames aren't a timeline.
+    const isVideo = job?.mode === 'interpolation';
+    const enabled = !!job && isVideo && labels.length > 0;
     const host = useDockHost(enabled);
 
     if (!enabled) return null;

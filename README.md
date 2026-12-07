@@ -27,7 +27,7 @@ happen.
 
 ## How events are modelled
 
-An event is a CVAT **tag** on a frame. Create one label of type *Tag* per event in your project
+The timeline appears on **video** tasks (image-set tasks keep CVAT's normal view). An event is a CVAT **tag** on a frame. Create one label of type *Tag* per event in your project
 (e.g. `start`, `event_a`, `end`). Pre-filled tags, imported or created through the API, show up as
 markers ready to adjust. Labels of type *Any* also get a row.
 
@@ -42,7 +42,7 @@ a UI image that contains it, **matching your CVAT server version**.
 ghcr.io/hectorandac/cvat-ui-event-timeline:<cvat version>-<plugin version>
 ```
 
-for example `ghcr.io/hectorandac/cvat-ui-event-timeline:v2.84.0-0.1.0`. `:<cvat version>` points to
+for example `ghcr.io/hectorandac/cvat-ui-event-timeline:v2.84.0-0.1.1`. `:<cvat version>` points to
 the newest plugin release for that CVAT version.
 
 **Docker Compose:** add an override file next to CVAT's `docker-compose.yml`:
@@ -51,7 +51,7 @@ the newest plugin release for that CVAT version.
 # docker-compose.event-timeline.yml
 services:
   cvat_ui:
-    image: ghcr.io/hectorandac/cvat-ui-event-timeline:v2.84.0-0.1.0
+    image: ghcr.io/hectorandac/cvat-ui-event-timeline:v2.84.0-0.1.1
 ```
 
 ```
@@ -64,7 +64,7 @@ docker compose -f docker-compose.yml -f docker-compose.event-timeline.yml up -d
 cvat:
   frontend:
     image: ghcr.io/hectorandac/cvat-ui-event-timeline
-    tag: v2.84.0-0.1.0
+    tag: v2.84.0-0.1.1
 ```
 
 ### Build it yourself

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (2026-12-07)
+
+- The timeline only appears on video tasks; image-set tasks keep CVAT's normal view.
+
 ## 0.1.0 (2026-12-07)
 
 First release, for CVAT v2.84.0.
