@@ -44,7 +44,7 @@ a UI image that contains it, **matching your CVAT server version**.
 ghcr.io/hectorandac/cvat-ui-event-timeline:<cvat version>-<plugin version>
 ```
 
-for example `ghcr.io/hectorandac/cvat-ui-event-timeline:v2.84.0-0.1.2`. `:<cvat version>` points to
+for example `ghcr.io/hectorandac/cvat-ui-event-timeline:v2.84.0-0.1.3`. `:<cvat version>` points to
 the newest plugin release for that CVAT version.
 
 **Docker Compose:** add an override file next to CVAT's `docker-compose.yml`:
@@ -53,7 +53,7 @@ the newest plugin release for that CVAT version.
 # docker-compose.event-timeline.yml
 services:
   cvat_ui:
-    image: ghcr.io/hectorandac/cvat-ui-event-timeline:v2.84.0-0.1.2
+    image: ghcr.io/hectorandac/cvat-ui-event-timeline:v2.84.0-0.1.3
 ```
 
 ```
@@ -66,7 +66,7 @@ docker compose -f docker-compose.yml -f docker-compose.event-timeline.yml up -d
 cvat:
   frontend:
     image: ghcr.io/hectorandac/cvat-ui-event-timeline
-    tag: v2.84.0-0.1.2
+    tag: v2.84.0-0.1.3
 ```
 
 ### Build it yourself

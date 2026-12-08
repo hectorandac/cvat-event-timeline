@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3 (2026-12-08)
+
+- The whole frame stays visible above the timeline. CVAT sizes its canvas from the window height, so the
+  docked panel used to cover the bottom of the frame (portrait videos lost about a third). The canvas
+  now shrinks by the panel's height and the frame is refitted whenever the panel docks, resizes or collapses.
+- More compact panel (24 px rows): more room for the frame.
+
 ## 0.1.2 (2026-12-07)
 
 - Image tasks whose labels are all tags (frame classification) open directly in CVAT's Tag annotation

@@ -10,8 +10,8 @@ $cet-bg: #fff;
 $cet-bg-alt: #fafafa;
 $cet-primary: #1890ff;
 $cet-playhead: #f5222d;
-$cet-ruler: 28px;
-$cet-row: 30px;
+$cet-ruler: 22px;
+$cet-row: 24px;
 
 // ---------------------------------------------------------------- page dock
 .cvat-annotation-page.cet-host {
@@ -27,6 +27,13 @@ $cet-row: 30px;
     > .cet-dock {
         flex: 0 0 var(--cet-height, 200px);
         min-height: 0;
+    }
+
+    // CVAT sizes its canvas grid from window.innerHeight, ignoring the dock, so
+    // the canvas would run under the timeline. Shrink the canvas element by the
+    // dock's height; CVAT measures this element when it fits the frame.
+    .cvat-canvas-container {
+        height: calc(100% - var(--cet-height, 0px)) !important;
     }
 }
 
@@ -80,7 +87,7 @@ $cet-row: 30px;
 }
 
 .cet-panel-collapsed {
-    height: 36px;
+    height: 32px;
     justify-content: center;
 }
 
@@ -98,7 +105,7 @@ $cet-row: 30px;
     display: flex;
     align-items: center;
     gap: 16px;
-    height: 36px;
+    height: 32px;
     padding: 0 12px;
     border-bottom: 1px solid $cet-border;
     background: $cet-bg-alt;

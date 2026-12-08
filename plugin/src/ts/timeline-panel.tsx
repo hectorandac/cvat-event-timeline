@@ -44,6 +44,9 @@ const MAX_ZOOM = 64;
 const MIN_HEIGHT = 120;
 const MAX_HEIGHT = 480;
 const LABEL_COLUMN = 200;
+const HEADER = 32;
+const RULER = 22;
+const ROW = 24;
 const TICK_STEPS = [1, 2, 5, 10, 15, 30, 60, 90, 150, 300, 600, 900, 1800, 3600, 9000, 18000];
 
 const clamp = (value: number, min: number, max: number): number => Math.min(max, Math.max(min, value));
@@ -65,7 +68,7 @@ export default function TimelinePanel(props: Props): JSX.Element {
     const [zoom, setZoom] = usePersistentState<number>('zoom', 1);
     // null = fit every label row (until the user resizes the panel).
     const [storedHeight, setHeight] = usePersistentState<number | null>('height', null);
-    const fitHeight = 36 + 28 + labels.length * 30 + 2;
+    const fitHeight = HEADER + RULER + labels.length * ROW + 2;
     const height = clamp(storedHeight ?? fitHeight, MIN_HEIGHT, Math.min(MAX_HEIGHT, fitHeight + 120));
     const [fps, setFps] = usePersistentState<number>('fps', 30);
     const [drag, setDrag] = useState<Drag | null>(null);
@@ -140,8 +143,28 @@ export default function TimelinePanel(props: Props): JSX.Element {
     // The dock height is shared with CVAT's layout through a CSS variable.
     useEffect(() => {
         const page = panelRef.current?.closest('.cvat-annotation-page') as HTMLElement | null;
-        page?.style.setProperty('--cet-height', open ? `${height}px` : '36px');
-        window.dispatchEvent(new Event('resize'));
+        page?.style.setProperty('--cet-height', open ? `${height}px` : `${HEADER}px`);
+        // CVAT fits the frame once, when the job opens; after the dock takes its
+        // height the canvas area is smaller, so re-measure it and refit the frame
+        // (otherwise its bottom sits under the panel).
+        const refit = (): void => {
+            const canvas = services.store.getState().annotation.canvas.instance;
+            if (canvas && typeof canvas.fitCanvas === 'function') {
+                canvas.fitCanvas();
+                canvas.fit();
+            }
+        };
+        // Let CVAT recompute its own layout too, then refit (twice: the frame may
+        // still be loading on the first pass).
+        const frame1 = window.requestAnimationFrame(() => {
+            window.dispatchEvent(new Event('resize'));
+            window.requestAnimationFrame(refit);
+        });
+        const late = window.setTimeout(refit, 800);
+        return () => {
+            window.cancelAnimationFrame(frame1);
+            window.clearTimeout(late);
+        };
     }, [height, open]);
 
     // Drop the selection when its tag disappears (undo, reload). Checked only
@@ -398,7 +421,7 @@ export default function TimelinePanel(props: Props): JSX.Element {
                 </div>
             </header>
 
-            <div className='cet-body' style={{ height: height - 36 }}>
+            <div className='cet-body' style={{ height: height - HEADER }}>
                 <div className='cet-labels' style={{ width: LABEL_COLUMN }}>
                     <div className='cet-ruler-spacer' />
                     {labels.map((label, index) => (
