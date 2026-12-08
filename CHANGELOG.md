@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4 (2026-12-08)
+
+- Classification jobs keep one label per picture: CVAT's tag mode adds a second tag when a different key
+  is pressed (only the same key toggles), so a correction left two contradicting labels. The newest wins.
+
 ## 0.1.3 (2026-12-08)
 
 - The whole frame stays visible above the timeline. CVAT sizes its canvas from the window height, so the

@@ -23,7 +23,8 @@ happen.
   the selected event (`Shift` for 10 frames). `Delete` removes it. `+` / `−` / `0` zoom.
 - **Overview on the player slider:** a colored tick for every event on CVAT's own frame slider.
 - **Classification jobs open ready to work:** image tasks whose labels are all tags open in Tag
-  annotation, with auto-advance on. Press `1`–`9` per picture.
+  annotation, with auto-advance on. Press `1`–`9` per picture; pressing another key replaces the label
+  (one label per picture).
 - **Native editing.** Changes go through CVAT's annotation API, so they are part of undo / redo,
   saved with the job, and exported in every format like any tag.
 
@@ -44,7 +45,7 @@ a UI image that contains it, **matching your CVAT server version**.
 ghcr.io/hectorandac/cvat-ui-event-timeline:<cvat version>-<plugin version>
 ```
 
-for example `ghcr.io/hectorandac/cvat-ui-event-timeline:v2.84.0-0.1.3`. `:<cvat version>` points to
+for example `ghcr.io/hectorandac/cvat-ui-event-timeline:v2.84.0-0.1.4`. `:<cvat version>` points to
 the newest plugin release for that CVAT version.
 
 **Docker Compose:** add an override file next to CVAT's `docker-compose.yml`:
@@ -53,7 +54,7 @@ the newest plugin release for that CVAT version.
 # docker-compose.event-timeline.yml
 services:
   cvat_ui:
-    image: ghcr.io/hectorandac/cvat-ui-event-timeline:v2.84.0-0.1.3
+    image: ghcr.io/hectorandac/cvat-ui-event-timeline:v2.84.0-0.1.4
 ```
 
 ```
@@ -66,7 +67,7 @@ docker compose -f docker-compose.yml -f docker-compose.event-timeline.yml up -d
 cvat:
   frontend:
     image: ghcr.io/hectorandac/cvat-ui-event-timeline
-    tag: v2.84.0-0.1.3
+    tag: v2.84.0-0.1.4
 ```
 
 ### Build it yourself

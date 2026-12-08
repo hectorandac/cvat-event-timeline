@@ -8,7 +8,7 @@
 
 import { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
-import { changeWorkspaceAsync } from 'actions/annotation-actions';
+import { changeWorkspaceAsync, fetchAnnotationsAsync } from 'actions/annotation-actions';
 import { Workspace } from 'reducers';
 
 import { useServices } from './context';
@@ -33,6 +33,40 @@ function enableSkipFrame(): void {
             window.clearInterval(timer);
         }
     }, 100);
+}
+
+// One label per picture in classification jobs: CVAT's tag mode adds a second
+// tag when a different key is pressed (only the same key toggles), so a
+// correction would leave two contradicting labels. Keep the newest one.
+async function keepNewestTagPerFrame(services: any, job: any): Promise<boolean> {
+    const exported = await job.annotations.export();
+    const counts = new Map<number, number>();
+    (exported.tags ?? []).forEach((tag: any) => counts.set(tag.frame, (counts.get(tag.frame) ?? 0) + 1));
+    const frames = [...counts.entries()].filter(([, n]) => n > 1).map(([frame]) => frame);
+    if (!frames.length) return false;
+    for (const frame of frames) {
+        const tags = (await job.annotations.get(frame, false, []))
+            .filter((state: any) => state.objectType === services.core.enums.ObjectType.TAG)
+            .sort((a: any, b: any) => a.clientID - b.clientID);
+        for (const old of tags.slice(0, -1)) {
+            await old.delete(frame, true);
+        }
+    }
+    await services.dispatch(fetchAnnotationsAsync() as any);
+    return true;
+}
+
+export function useSingleLabelPerPicture(): void {
+    const services = useServices();
+    const job = useSelector((state: any) => state.annotation.job.instance);
+    const history = useSelector((state: any) => state.annotation.annotations.history);
+    const busy = useRef(false);
+
+    useEffect(() => {
+        if (!job || !isTagClassificationJob(job) || busy.current) return;
+        busy.current = true;
+        keepNewestTagPerFrame(services, job).finally(() => { busy.current = false; });
+    }, [job, history, services]);
 }
 
 export function useTagModeForClassification(): void {
